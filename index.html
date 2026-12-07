@@ -1,18 +1,18 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Omniwave - Player de vídeo e música online, direto no navegador</title>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Sonora - Player de vídeo e música online, direto no navegador</title>
 <meta name="description" content="Toque vídeos e músicas direto no navegador, sem instalar nada. Arraste os arquivos para cá: eles ficam no seu aparelho e nunca são enviados para a internet. Equalizador, letras sincronizadas, legendas e clipes.">
 <link rel="canonical" href="https://augusto859.github.io/omniwave/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Omniwave">
+<meta property="og:site_name" content="Sonora">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Omniwave - Player de vídeo e música online">
+<meta property="og:title" content="Sonora - Player de vídeo e música online">
 <meta property="og:description" content="Seu player, no navegador. Seus arquivos ficam no seu aparelho e nunca são enviados para a internet.">
 <meta property="og:url" content="https://augusto859.github.io/omniwave/">
 <meta property="og:image" content="https://augusto859.github.io/omniwave/logo.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Omniwave - Player de vídeo e música online">
+<meta name="twitter:title" content="Sonora - Player de vídeo e música online">
 <meta name="twitter:description" content="Seu player, no navegador. Seus arquivos ficam no seu aparelho e nunca são enviados para a internet.">
 <meta name="twitter:image" content="https://augusto859.github.io/omniwave/logo.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Omniwave","url":"https://augusto859.github.io/omniwave/","description":"Player de vídeo e música que roda no navegador. Os arquivos ficam no aparelho do usuário e nunca são enviados para a internet.","applicationCategory":"MultimediaApplication","operatingSystem":"Qualquer sistema com navegador moderno","inLanguage":"pt-BR","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sonora","url":"https://augusto859.github.io/omniwave/","description":"Player de vídeo e música que roda no navegador. Os arquivos ficam no aparelho do usuário e nunca são enviados para a internet.","applicationCategory":"MultimediaApplication","operatingSystem":"Qualquer sistema com navegador moderno","inLanguage":"pt-BR","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1015">
 <style>
 :root{--bg:#0b1015;--pn:#141c24;--ln:#ffffff18;--tx:#e8eef3;--mu:#8696a6;--ac:#5fd0c0;--am:#f2b85b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -66,7 +66,7 @@ progress{width:100%;height:8px;accent-color:var(--am);margin:8px 0}
 @media(max-width:560px){#ttl{display:none}.ib{min-width:36px}}
 </style></head>
 <body>
-<header><div class="brand"><img id="lg" src="logo.png" alt="" onerror="this.replaceWith(mark())"><span>Omniwave</span></div><span id="ttl"></span><span class="sp"></span><button class="btn" id="bo">Abrir arquivos</button></header>
+<header><div class="brand"><img id="lg" src="logo.png" alt="" onerror="this.replaceWith(mark())"><span>Sonora</span></div><span id="ttl"></span><span class="sp"></span><button class="btn" id="bo">Abrir arquivos</button></header>
 <div id="main"><div id="bg"></div><video id="v" playsinline></video>
 <div id="aud"><img id="cv" alt=""><div id="tt"></div><div id="ta"></div><canvas id="viz" width="400" height="40"></canvas></div>
 <div id="empty"><h1>Seu player, no navegador</h1><p>Arraste vídeos ou músicas para cá, ou toque em abrir. Os arquivos ficam no seu aparelho e nunca são enviados para a internet.</p><button class="btn" id="bo2">Abrir arquivos</button>
@@ -113,7 +113,7 @@ function load(n){if(n<0||n>=L.length)return;cur=n;const t=L[n];D.dataset.k=t.vid
 $('tt').textContent=t.title;$('ta').textContent=t.artist;$('cv').src=t.cover||ph;$('bg').style.backgroundImage=t.cover?`url(${t.cover})`:'none';$('ttl').textContent=t.title;cA=cB=null;cui();
 (t.lrc?t.lrc.text():Promise.resolve('')).then(setLyr);if(t.sub)setSub(t.sub);audio();ctx.resume();v.style.filter=fxs();view();v.play().catch(()=>0);rl();wake();ms(t)}
 const go=d=>{if(!L.length)return;load(shuf?Math.floor(Math.random()*L.length):(cur+d+L.length)%L.length)};
-function ms(t){if(!('mediaSession' in navigator))return;navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:t.artist||'Omniwave',artwork:t.cover?[{src:t.cover}]:[]});[['play',()=>v.play()],['pause',()=>v.pause()],['previoustrack',()=>go(-1)],['nexttrack',()=>go(1)],['seekbackward',()=>skip(-1)],['seekforward',()=>skip(1)]].forEach(([a,f])=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}})}
+function ms(t){if(!('mediaSession' in navigator))return;navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:t.artist||'Sonora',artwork:t.cover?[{src:t.cover}]:[]});[['play',()=>v.play()],['pause',()=>v.pause()],['previoustrack',()=>go(-1)],['nexttrack',()=>go(1)],['seekbackward',()=>skip(-1)],['seekforward',()=>skip(1)]].forEach(([a,f])=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}})}
 function rl(){const p=$('pl');p.innerHTML='';L.forEach((t,i)=>{const d=document.createElement('div');d.className='li'+(i===cur?' on':'');d.textContent=(t.video?'🎬 ':'🎵 ')+t.title;d.onclick=()=>load(i);p.append(d)});if(!L.length)p.innerHTML='<p style="color:var(--mu);margin-top:10px">A lista está vazia.</p>'}
 /* ---- letra e legenda ---- */
 function setLyr(t){lyr=[];ly=-1;const pl=[];(t||'').split(/\r?\n/).forEach(l=>{const ts=[...l.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g)],x=l.replace(/\[[^\]]*\]/g,'').trim();if(ts.length)ts.forEach(m=>lyr.push({t:+m[1]*60+ +m[2],x}));else if(x)pl.push({t:-1,x})});lyr.sort((a,b)=>a.t-b.t);if(!lyr.length)lyr=pl;
